@@ -1,0 +1,31 @@
+# GWAS演習（DSTEP 2026）
+
+創薬データサイエンス概論・バイオデータプログラミング演習のGWAS解析用リポジトリ。
+QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン・マッピング を行う。
+
+## データ
+- 遺伝型: data/1KG.EAS.auto.snp.norm.nodup.split.rare002.common015.missing（PLINK bed形式、1000 Genomes東アジア人、常染色体）
+- 表現型: data/1kgeas_binary.txt（列 B1、二値。**シミュレーション形質**であり実在の疾患ではない）
+- 高LD領域: data/high-ld-hg19.txt
+- 集団ラベル: data/1kg_eas.panel（CHB, CHS, CDX, KHV, JPT）
+- ゲノム座標は hg19 (GRCh37)
+
+## ソフトウェア（版は固定）
+- tools/bin/plink（PLINK 1.9, 20250819）, tools/bin/plink2（PLINK 2, 20251205）
+- tools/magma/magma（MAGMA v1.10）, 遺伝子位置 tools/magma/NCBI37.3.gene.loc, 遺伝子セット tools/magma/msigdb*.gmt
+- Python: .venv（GWASLab 3.4.32）
+- 新しい版やほかのソフトウェアをダウンロード・インストールしない。足りなければ私に聞く。
+
+## ルール
+- 作業はこのリポジトリの中だけで行う。ホームディレクトリの設定ファイル（~/.bashrc 等）は変更しない。
+- コマンドは scripts/ 以下に番号付きのシェルスクリプト（01_qc.sh など）として保存し、そこから実行する。
+- 出力は qc/, pca/, association_test/, post_gwas/, finemap/ に置く。
+- 各ステップの後、サンプル数とバリアント数を results/counts.tsv に1行追記する（値はPLINKの.logから取り、どのログかも書く）。
+- QC閾値・共変量にするPCの数などの解析上の判断は、勝手に決めない。候補と根拠を示して私に選ばせる。
+- ファイルを削除する前に必ず確認を求める。
+- 列番号（awk の $8、--covar-col-nums など）を使うときは、先にヘッダーを表示して根拠を示す。
+- 結果を解釈するときは「計算した値」「文献・データベースから引いた情報（出典付き）」「推測」を分けて書く。
+- 区切りのよいところで git commit する（メッセージは日本語でよい）。
+
+## 自分で追加したルール
+<!-- 課題0：ここに1つ以上追加する -->

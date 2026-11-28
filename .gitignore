@@ -1,0 +1,20 @@
+# 配布物・大きな出力はgit管理しない
+data/*
+!data/.gitkeep
+tools/*
+!tools/.gitkeep
+qc/
+pca/
+association_test/
+post_gwas/
+finemap/
+*.bed
+*.bim
+*.fam
+*.pgen
+*.pvar
+*.psam
+*.zip
+.venv/
+__pycache__/
+.DS_Store
