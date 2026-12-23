@@ -2,4 +2,3 @@ gwaslab==3.4.32
 pandas
 matplotlib
 statsmodels
-jupyterlab
