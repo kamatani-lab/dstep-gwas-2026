@@ -1,17 +1,17 @@
 # GWAS演習（DSTEP 2026）
 
 創薬データサイエンス概論・バイオデータプログラミング演習のGWAS解析用リポジトリ。
+（チャットAIで進める学生向けには、同じ内容を PROMPT.md に置いている。片方を変えたらもう片方も直す。）
 QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン・マッピング を行う。
 
 ## データ
 - 遺伝型: data/1KG.EAS.auto.snp.norm.nodup.split.rare002.common015.missing（PLINK bed形式、1000 Genomes東アジア人、常染色体）
-- 表現型: data/1kgeas_binary.txt（列 B1、二値。**シミュレーション形質**であり実在の疾患ではない）
+- 表現型: data/1kgeas_binary.txt（列 FID IID B1。B1は 1=対照, 2=症例, -9=欠損。**シミュレーション形質**であり実在の疾患ではない）
 - 高LD領域: data/high-ld-hg19.txt
-- 集団ラベル: data/1kg_eas.panel（CHB, CHS, CDX, KHV, JPT）
 - ゲノム座標は hg19 (GRCh37)
 
 ## ソフトウェア（版は固定）
-- tools/bin/plink（PLINK 1.9, 20250819）, tools/bin/plink2（PLINK 2, 20251205）
+- tools/bin/plink（PLINK 1.9, 20250819）, tools/bin/plink2（PLINK 2, 20261208）
 - tools/magma/magma（MAGMA v1.10）, 遺伝子位置 tools/magma/NCBI37.3.gene.loc, 遺伝子セット tools/magma/msigdb*.gmt
 - Python: .venv（GWASLab 3.4.32）
 - 新しい版やほかのソフトウェアをダウンロード・インストールしない。足りなければ私に聞く。

@@ -1,97 +1,69 @@
 # DSTEP 2026 GWAS演習
 
-創薬データサイエンス概論「バイオデータプログラミング演習：全ゲノム関連解析（GWAS）」の配布リポジトリです。
-**演習当日までに、以下の事前準備を自分のPCで済ませてください。** 所要時間は30〜60分です。
+創薬データサイエンス概論「バイオデータプログラミング演習：全ゲノム関連解析（GWAS）」の配布物です。
+同じものを **GitHub（このリポジトリ）** と **SHIROKANE（`<SHIROKANE_DIR>`）** に置いています。どちらから始めても、同じディレクトリ構成 `~/dstep-gwas-2026` になります。
 
-このリポジトリはそのまま皆さんの解析ディレクトリになります。演習ではここで Claude Code を起動し、解析を進めます。
-
-## 動作環境
-- macOS（Apple Silicon / Intel）、Linux（x86_64）、Windows（**WSL2 の Ubuntu**）
-- メモリ 8GB 以上、空きディスク 5GB 以上
-- git、curl、unzip、Python 3.10 以上（[uv](https://docs.astral.sh/uv/) があれば自動で使います）
-
-Windows の方は、まず WSL2 をインストールし、以降の作業はすべて Ubuntu のターミナルで行ってください：
-https://learn.microsoft.com/ja-jp/windows/wsl/install
+## 演習の進め方
+- 皆さんは**チャットAI**（Claude.ai、ChatGPT など各自が使えるもの）と対話しながら解析スクリプトを書き、**読んでから自分で実行**します。
+- 教員は同じ課題を Claude Code（コマンドの実行まで行うAIエージェント）で実演します。Claude Code を使える人は使ってもかまいません。
+- 会話の最初に [`PROMPT.md`](PROMPT.md) の内容をチャットAIに貼ってください。環境とルールをAIに伝えるためのものです。
 
 ## 事前準備
 
-### 1. リポジトリの取得
+### A. SHIROKANE で行う場合（推奨）
+データ・PLINK・MAGMA を含む一式をコピーするだけです。
 ```sh
-git clone https://github.com/kamatani-lab/dstep-gwas-2026.git
-cd dstep-gwas-2026
+qlogin -l s_vmem=8G                            # 計算ノードへ（ログインノードで計算しない）
+cp -r <SHIROKANE_DIR> ~/dstep-gwas-2026
+cd ~/dstep-gwas-2026
+source setup/env.sh                            # PATHの設定（ログインのたびに必要）
+bash setup/install_tools.sh                    # GWASLab用のPython環境を .venv に作る（PLINKは既にあるので取得しない）
+bash setup/check_env.sh                        # すべて [OK] なら準備完了
 ```
 
-### 2. PLINK と Python 環境のインストール
+### B. 自分のPCで行う場合
+- 対応：macOS（Apple Silicon / Intel）、Linux（x86_64）、Windows は **WSL2 の Ubuntu**（https://learn.microsoft.com/ja-jp/windows/wsl/install ）
+- 必要なもの：git、curl、unzip、Python 3.10 以上、メモリ 8GB 以上、空きディスク 5GB 以上
 ```sh
-bash setup/install_tools.sh
-```
-PLINK 1.9 / PLINK 2 が `tools/bin/` に、GWASLab が `.venv/` に入ります。システムには何もインストールしません。
-
-### 3. 演習データの取得
-```sh
-bash setup/download_data.sh
-```
-データは GitHub Releases から取得し、チェックサムで検証します。
-
-| ファイル | 内容 | 出典 |
-|---|---|---|
-| `1KG.EAS.auto...missing.{bed,bim,fam}` | 1000 Genomes Phase 3 東アジア人（約500人）の常染色体SNP | 1000 Genomes Project（公開データ） |
-| `1kgeas_binary.txt` | 二値形質 B1 | **シミュレーション**（実在の疾患ではありません） |
-| `high-ld-hg19.txt` | PCAで除外する高LD領域 | ★出典を記載 |
-| `1kg_eas.panel` | 各サンプルの集団ラベル | 1000 Genomes Project |
-
-### 4. MAGMA と遺伝子セット（各自で取得）
-配布条件があるため、このリポジトリには含めていません。
-
-1. MAGMA v1.10 本体と遺伝子位置ファイル `NCBI37.3.zip` を https://cncr.nl/research/magma/ から取得
-2. MSigDB v7.4 の Entrez ID 版 gmt を https://www.gsea-msigdb.org/ から取得（無料の利用登録が必要）
-3. 以下のように配置
-```
-tools/magma/magma
-tools/magma/NCBI37.3.gene.loc
-tools/magma/msigdb.v7.4.entrez.gmt
-```
-macOS で「開発元を確認できない」と出る場合：`xattr -d com.apple.quarantine tools/magma/magma`
-
-### 5. Claude Code のインストールとログイン
-```sh
-curl -fsSL https://claude.ai/install.sh | bash
-claude          # 初回はブラウザでログイン。起動したら /status で確認し、/exit で終了
-```
-★アカウント（大学のライセンス等）については講義の案内に従ってください。
-
-### 6. 確認
-```sh
+git clone https://github.com/kamatani-lab/dstep-gwas-2026.git ~/dstep-gwas-2026
+cd ~/dstep-gwas-2026
+bash setup/install_tools.sh                    # PLINK 1.9 / 2 を tools/bin に、GWASLab を .venv に
+bash setup/download_data.sh                    # 演習データを GitHub Releases から data/ に（チェックサムで確認）
 source setup/env.sh
 bash setup/check_env.sh
 ```
-すべて `[OK]` になれば準備完了です。
+MAGMA は配布条件があるため、PCの場合は各自で取得してください。
+1. MAGMA v1.10 本体と `NCBI37.3.zip` を https://cncr.nl/research/magma/ から取得
+2. MSigDB v7.4 の Entrez 版 gmt を https://www.gsea-msigdb.org/ から取得（無料の利用登録が必要）
+3. `tools/magma/magma`、`tools/magma/NCBI37.3.gene.loc`、`tools/magma/msigdb.v7.4.entrez.gmt` に置く
+（macOS で「開発元を確認できない」と出たら `xattr -d com.apple.quarantine tools/magma/magma`）
 
-**事前準備はエージェントに任せず、自分で行ってください。** 何がどこに入ったかを自分で把握しておくことが、当日の検証の前提になります。
-どうしてもうまくいかない場合は、`check_env.sh` の出力を添えて質問するか、Claude Code に相談してください。
+**事前準備はAIに頼らず自分で行ってください。** 何がどこに入ったかを自分で把握しておくことが、当日の検証の前提になります。
 
-## 演習当日
-```sh
-cd dstep-gwas-2026
-source setup/env.sh
-claude
-```
-`CLAUDE.md` にこのプロジェクトのルールが書いてあり、Claude Code は起動時にこれを読みます。
+## データ
+| ファイル | 内容 | 出典 |
+|---|---|---|
+| `data/1KG.EAS.auto...missing.{bed,bim,fam}` | 1000 Genomes Phase 3 東アジア人 504人、常染色体 1,235,116 SNP（hg19） | 1000 Genomes Project（公開データ） |
+| `data/1kgeas_binary.txt` | 二値形質 B1（1=対照 252人, 2=症例 250人, -9=欠損 2人） | **シミュレーション**（実在の疾患ではありません） |
+| `data/high-ld-hg19.txt` | PCAで除外する高LD領域（24領域） | ★出典を記載 |
 
-## 提出物
-- このリポジトリ（`scripts/`、`CLAUDE.md`、`results/counts.tsv`、`NOTES.md`）
-- 提出方法：★GitHubの private リポジトリへの push、または zip（講義の案内に従う）
+## ソフトウェア（版は固定）
+PLINK 1.9（20250819）、PLINK 2（20261208）、MAGMA v1.10、GWASLab 3.4.32
 
 ## ディレクトリ構成
 ```
-setup/      事前準備用スクリプト
-tools/      PLINK・MAGMA（git管理外）
-data/       演習データ（git管理外）
-scripts/    解析スクリプト（演習で作成）
+PROMPT.md   チャットAIに最初に貼るプロンプト
+CLAUDE.md   Claude Code 用の同じ内容
+setup/      事前準備用スクリプト（make_bundle.sh は教員がSHIROKANEの配布一式を作るためのもの）
+tools/      PLINK・MAGMA
+data/       演習データ
+scripts/    解析スクリプト（演習でAIと作り、自分で保存する）
 results/    counts.tsv など小さな結果
-NOTES.md    自分の判断と検証の記録
-CLAUDE.md   エージェントへの指示
+NOTES.md    自分の判断と検証の記録（提出物）
 ```
+
+## 提出物
+`scripts/`、`PROMPT.md`（自分で追加したルールを含む）、`results/counts.tsv`、`NOTES.md`。★提出方法は講義の案内に従ってください。
 
 ## 参考
 - GWASTutorial: https://cloufield.github.io/GWASTutorial/
