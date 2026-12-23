@@ -1,7 +1,7 @@
 # DSTEP 2026 GWAS演習
 
 創薬データサイエンス概論「バイオデータプログラミング演習：全ゲノム関連解析（GWAS）」の配布物です。
-同じものを **GitHub（このリポジトリ）** と **SHIROKANE（`<SHIROKANE_DIR>`）** に置いています。どちらから始めても、同じディレクトリ構成 `~/dstep-gwas-2026` になります。
+データとソフトウェアは **GitHub（このリポジトリと Releases）** と **SHIROKANE（`/share/dstep/{data,tools}_for_gwas`）** の両方にあります。どちらから始めても、同じディレクトリ構成 `~/dstep-gwas-2026` になります。
 
 ## 演習の進め方
 - 皆さんは**チャットAI**（Claude.ai、ChatGPT など各自が使えるもの）と対話しながら解析スクリプトを書き、**読んでから自分で実行**します。
@@ -10,15 +10,17 @@
 
 ## 事前準備
 
-### A. SHIROKANE で行う場合（推奨）
-データ・PLINK・MAGMA を含む一式をコピーするだけです。
+### A. SHIROKANE で行う場合（基本）
+データとソフトウェアは共有ディレクトリ `/share/dstep/{data,tools}_for_gwas` にあります。**SHIROKANE上ではAIエージェント（Claude Code など）を動かさないでください。**
 ```sh
-qlogin -l s_vmem=8G                            # 計算ノードへ（ログインノードで計算しない）
-cp -r <SHIROKANE_DIR> ~/dstep-gwas-2026
+qlogin -l s_vmem=8G                                         # 計算ノードへ（ログインノードで計算しない）
+git clone https://github.com/kamatani-lab/dstep-gwas-2026.git ~/dstep-gwas-2026
 cd ~/dstep-gwas-2026
-source setup/env.sh                            # PATHの設定（ログインのたびに必要）
-bash setup/install_tools.sh                    # GWASLab用のPython環境を .venv に作る（PLINKは既にあるので取得しない）
-bash setup/check_env.sh                        # すべて [OK] なら準備完了
+bash setup/download_data.sh /share/dstep/data_for_gwas      # データをコピーしてチェックサムで確認
+bash setup/link_tools.sh   /share/dstep/tools_for_gwas      # PLINK・MAGMAを tools/ にリンク
+bash setup/install_tools.sh                                 # GWASLab用のPython環境を .venv に（PLINKは取得しない）
+source setup/env.sh                                         # PATHの設定（ログインのたびに必要）
+bash setup/check_env.sh                                     # すべて [OK] なら準備完了
 ```
 
 ### B. 自分のPCで行う場合
@@ -54,7 +56,7 @@ PLINK 1.9（20250819）、PLINK 2（20261208）、MAGMA v1.10、GWASLab 3.4.32
 ```
 PROMPT.md   チャットAIに最初に貼るプロンプト
 CLAUDE.md   Claude Code 用の同じ内容
-setup/      事前準備用スクリプト（make_bundle.sh は教員がSHIROKANEの配布一式を作るためのもの）
+setup/      事前準備用スクリプト（make_bundle.sh は教員用）
 tools/      PLINK・MAGMA
 data/       演習データ
 scripts/    解析スクリプト（演習でAIと作り、自分で保存する）

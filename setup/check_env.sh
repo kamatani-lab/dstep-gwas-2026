@@ -5,8 +5,14 @@ cd "$(dirname "$0")/.."
 ok(){ printf '  [OK] %s\n' "$1"; }; ng(){ printf '  [NG] %s\n' "$1"; FAIL=1; }
 FAIL=0
 echo "== ソフトウェア"
-plink  --version 2>/dev/null | grep -q '19 Aug 2025' && ok "PLINK 1.9 (20250819)" || ng "PLINK 1.9 → bash setup/install_tools.sh"
-plink2 --version 2>/dev/null | grep -q '8 Dec 2026'  && ok "PLINK 2 (20261208)"   || ng "PLINK 2 → bash setup/install_tools.sh"
+chk_ver() {  # chk_ver <コマンド> <期待する日付> <表示名>
+  local v; v=$("$1" --version 2>/dev/null | head -1)
+  if [ -z "$v" ]; then ng "$3 → bash setup/install_tools.sh（SHIROKANEは setup/link_tools.sh）"
+  elif printf '%s' "$v" | grep -q "$2"; then ok "$3: $v"
+  else printf '  [!!] %s: %s（想定と版が違う。スライドの結果と数値がずれることがある）\n' "$3" "$v"; fi
+}
+chk_ver plink  '19 Aug 2025' "PLINK 1.9"
+chk_ver plink2 '8 Dec 2026'  "PLINK 2"
 python -c 'import gwaslab,sys; assert gwaslab.__version__.startswith("3.4.32")' 2>/dev/null && ok "GWASLab 3.4.32" || ng "GWASLab → bash setup/install_tools.sh"
 [ -x tools/magma/magma ] && ok "MAGMA" || ng "MAGMA → READMEの手順で tools/magma/ に配置"
 [ -f tools/magma/NCBI37.3.gene.loc ] && ok "NCBI37.3.gene.loc" || ng "NCBI37.3.gene.loc → READMEの手順"
