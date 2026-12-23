@@ -20,5 +20,6 @@ finemap/
 *.zip
 .venv/
 .python/
+gwaslab-env/
 __pycache__/
 .DS_Store

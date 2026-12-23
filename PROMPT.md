@@ -13,14 +13,14 @@ GWAS演習（東京大学 創薬データサイエンス概論）の解析を手
 - 遺伝型: data/1KG.EAS.auto.snp.norm.nodup.split.rare002.common015.missing（PLINK bed/bim/fam、1000 Genomes東アジア人504人、常染色体、hg19）
 - 表現型: data/1kgeas_binary.txt（列 FID IID B1。B1は二値で 1=対照, 2=症例, -9=欠損。シミュレーション形質）
 - 高LD領域: data/high-ld-hg19.txt
-- ソフトウェア（PATH設定済み、版は固定）: plink（PLINK 1.9, 20250819）, plink2（PLINK 2, 20261208）, magma（MAGMA v1.10）。いずれも bin/ にある（SHIROKANE では PLINK 1.9 20231211、PLINK 2 2023年12月版）
+- ソフトウェア（版は固定）: plink（PLINK 1.9, 20250819）, plink2（PLINK 2, 20261208）, magma（MAGMA v1.10）。いずれも作業ディレクトリの bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う（SHIROKANE では /share/dstep/tools_for_gwas にある PLINK 1.9 20231211、PLINK 2 2023年12月版を bin/ にリンクする）
   - 遺伝子位置: ref/NCBI37.3.gene.loc / 遺伝子セット: ref/msigdb.v7.4.entrez.gmt
-  - Python: GWASLab 3.4.32（.venv）
+  - Python: GWASLab 3.4.32（Python 3.9、numpy 2 未満。作業ディレクトリの gwaslab-env、または Colab）
 - 出力先: qc/, pca/, association_test/, post_gwas/, finemap/
 
 ## ルール
 - 答えは scripts/ に番号付きで保存して `bash scripts/01_qc.sh` のように実行できる bash スクリプトで書く。各行に短い日本語のコメントを付ける。
-- 新しいソフトウェアのインストールや、新しい版のダウンロードを含めない。
+- ソフトウェアは上の版だけを、作業ディレクトリの中（bin/ など）に入れる。~/.bashrc などホームの設定ファイルを変更するコマンドは含めない。
 - ファイルを削除・上書きするコマンドを含めるときは、そう明記する。
 - QC閾値や共変量に入れるPCの数などの判断は決めずに、候補と根拠を示して私に選ばせる。
 - awk の $8 や --covar-col-nums などで列番号を使うときは、その列が何かを確かめるコマンド（head など）も付ける。
