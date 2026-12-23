@@ -49,17 +49,19 @@ SHIROKANE では PLINK 1.9（20231211）、PLINK 2（2023年12月版）を使う
 
 ## ディレクトリ構成
 ```
-PROMPT.md   チャットAIに最初に貼るプロンプト
-CLAUDE.md   Claude Code 用の同じ内容（教員の実演用。実行まで任せる）
-bin/        PLINK・PLINK 2・MAGMA（課題0で自分で入れる）
-ref/        MAGMA の参照ファイル（課題0で自分で入れる）
-data/       演習データ（dstep_gwas.zip と high-ld-hg19.txt が入っている。課題0で zip を展開する）
-scripts/    解析スクリプト（課題番号付き。01_qc_stats.sh など。AIと作り、読んでから実行する）
-qc/  pca/  association_test/  viz/  post_gwas/  finemap/
-            各課題の出力（空のフォルダが入っている。中身はgitで管理しない）
-results/    counts.tsv など小さな結果
-NOTES.md    自分の判断と検証の記録（提出物）
+dstep-gwas-2026/        # GitHub から clone = 自分の解析ディレクトリ
+├── PROMPT.md           # チャットAIに最初に貼る前提
+├── data/               # 演習データ（dstep_gwas.zip と high-ld-hg19.txt。課題0で zip を展開）
+├── scripts/            # 自分のスクリプト：00_setup.sh, 01_qc_stats.sh, ...
+├── qc/                 # 出力：課題1〜4
+├── pca/                # 出力：課題5
+├── association_test/   # 出力：課題6・7
+├── viz/  post_gwas/  finemap/   # 出力：課題8 / 9 / 10（出力フォルダの中身は git で管理しない）
+├── results/counts.tsv  # 各ステップの人数・SNP数
+├── NOTES.md            # 自分の判断と検証の記録（提出物）
+└── bin/  ref/  gwaslab-env/     # 自分で作る（課題0：PLINK・MAGMA、GWASLab の準備）
 ```
+ほかに README.md（このファイル）、CLAUDE.md（教員の実演用。Claude Code に実行まで任せる）がある。
 
 ## 提出物
 `scripts/`、`PROMPT.md`（自分で追加したルールを含む）、`results/counts.tsv`、`NOTES.md`。★提出方法は講義の案内に従ってください。
