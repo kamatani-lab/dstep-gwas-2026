@@ -13,8 +13,8 @@ GWAS演習（東京大学 創薬データサイエンス概論）の解析を手
 - 遺伝型: data/1KG.EAS.auto.snp.norm.nodup.split.rare002.common015.missing（PLINK bed/bim/fam、1000 Genomes東アジア人504人、常染色体、hg19）
 - 表現型: data/1kgeas_binary.txt（列 FID IID B1。B1は二値で 1=対照, 2=症例, -9=欠損。シミュレーション形質）
 - 高LD領域: data/high-ld-hg19.txt
-- ソフトウェア（PATH設定済み、版は固定）: plink（PLINK 1.9, 20250819）, plink2（PLINK 2, 20261208）, tools/magma/magma（MAGMA v1.10）
-  - 遺伝子位置: tools/magma/NCBI37.3.gene.loc / 遺伝子セット: tools/magma/msigdb.v7.4.entrez.gmt
+- ソフトウェア（PATH設定済み、版は固定）: plink（PLINK 1.9, 20250819）, plink2（PLINK 2, 20261208）, magma（MAGMA v1.10）。いずれも bin/ にある（SHIROKANE では PLINK 1.9 20231211、PLINK 2 2023年12月版）
+  - 遺伝子位置: ref/NCBI37.3.gene.loc / 遺伝子セット: ref/msigdb.v7.4.entrez.gmt
   - Python: GWASLab 3.4.32（.venv）
 - 出力先: qc/, pca/, association_test/, post_gwas/, finemap/
 

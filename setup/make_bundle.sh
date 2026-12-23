@@ -2,7 +2,7 @@
 # 【教員用】SHIROKANE に置く配布一式（リポジトリ＋データ＋Linux版PLINK＋MAGMA）を作る。
 # 学生は `cp -r <配布先> ~/dstep-gwas-2026` だけで演習を始められる。
 #   bash setup/make_bundle.sh <配布先> <データのあるディレクトリ> <MAGMA一式のディレクトリ>
-#   例: bash setup/make_bundle.sh ~/dstep-gwas-2026 ~/assets ~dstep04/tools/magma
+#   例: bash setup/make_bundle.sh ~/dstep-gwas-2026 ~/assets /share/dstep/tools_for_gwas/magma
 # <MAGMA一式のディレクトリ> には magma（実行ファイル）, NCBI37.3.gene.loc, msigdb.v7.4.entrez.gmt を置いておく
 # （zipのままでもよい: magma_v1.10.zip, NCBI37.3.zip）。
 set -euo pipefail

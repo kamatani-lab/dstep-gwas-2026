@@ -11,8 +11,8 @@ QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン�
 - ゲノム座標は hg19 (GRCh37)
 
 ## ソフトウェア（版は固定）
-- tools/bin/plink（PLINK 1.9, 20250819）, tools/bin/plink2（PLINK 2, 20261208）
-- tools/magma/magma（MAGMA v1.10）, 遺伝子位置 tools/magma/NCBI37.3.gene.loc, 遺伝子セット tools/magma/msigdb*.gmt
+- bin/plink（PLINK 1.9, 20250819）, bin/plink2（PLINK 2, 20261208）。SHIROKANE では 20231211 と2023年12月版
+- bin/magma（MAGMA v1.10）, 遺伝子位置 ref/NCBI37.3.gene.loc, 遺伝子セット ref/msigdb.v7.4.entrez.gmt
 - Python: .venv（GWASLab 3.4.32）
 - 新しい版やほかのソフトウェアをダウンロード・インストールしない。足りなければ私に聞く。
 

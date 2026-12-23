@@ -28,7 +28,7 @@ chk_tool() {
     "$4" "$3: 実行できません（${v:-出力なし}）。macOSなら xattr -d com.apple.quarantine bin/$1"; return
   fi
   if printf '%s' "$v" | grep -q "$2"; then ok "$3: $v"
-  elif [ -n "${5:-}" ] && printf '%s' "$v" | grep -q "$5"; then ok "$3: $v（SHIROKANEの版。スライドと同じ結果になることを確認済み）"
+  elif [ -n "${5:-}" ] && printf '%s' "$v" | grep -q "$5"; then ok "$3: $v（SHIROKANEの版。スライドと同じ結果になることを確認済みなので、そのまま使ってよい）"
   else warn "$3: $v（指定の版と違う。スライドの数値と少しずれることがある）"; fi
 }
 

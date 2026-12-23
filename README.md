@@ -19,19 +19,21 @@ qlogin -l s_vmem=8G                                         # 計算ノードへ
 git clone https://github.com/kamatani-lab/dstep-gwas-2026.git ~/dstep-gwas-2026
 cd ~/dstep-gwas-2026
 bash setup/download_data.sh /share/dstep/data_for_gwas      # データをコピーしてチェックサムで確認
-bash setup/link_tools.sh   /share/dstep/tools_for_gwas      # PLINK・MAGMAを tools/ にリンク
-bash setup/install_tools.sh                                 # GWASLab用のPython環境を .venv に（PLINKは取得しない）
+bash setup/link_tools.sh   /share/dstep/tools_for_gwas      # PLINK・MAGMA を bin/ に、参照ファイルを ref/ にリンク
 source setup/env.sh                                         # PATHの設定（ログインのたびに必要）
-bash setup/check_env.sh                                     # すべて [OK] なら準備完了
+bash setup/check_env.sh                                     # 「すべてOKです。」なら課題1〜7を始められる
+bash setup/install_tools.sh                                 # 課題8（GWASLab）を手元で行う人だけ。PLINKは取得しない
 ```
+SHIROKANE の PLINK は2023年12月の版です。スライドのコマンドで同じ結果になることを確かめてあるので、そのまま使ってください。
+課題8の GWASLab は、`install_tools.sh` で作業ディレクトリ内に Python 3.10 ごと入れます（約700MB、インターネット接続が必要）。うまくいかない場合は、スライドにある Colab 版を使ってください。
 
 ### B. 自分のPCで行う場合
 - 対応：macOS（Apple Silicon / Intel）、Linux（x86_64）、Windows は **WSL2 の Ubuntu**（https://learn.microsoft.com/ja-jp/windows/wsl/install ）
-- 必要なもの：git、curl、unzip、Python 3.10 以上、メモリ 8GB 以上、空きディスク 5GB 以上
+- 必要なもの：git、curl、unzip、メモリ 8GB 以上、空きディスク 5GB 以上（Python は `install_tools.sh` が作業ディレクトリ内に用意する）
 ```sh
 git clone https://github.com/kamatani-lab/dstep-gwas-2026.git ~/dstep-gwas-2026
 cd ~/dstep-gwas-2026
-bash setup/install_tools.sh                    # PLINK 1.9 / 2 を tools/bin に、GWASLab を .venv に
+bash setup/install_tools.sh                    # PLINK 1.9 / 2 を bin/ に、GWASLab を .venv に
 bash setup/download_data.sh                    # 演習データを GitHub Releases から data/ に（チェックサムで確認）
 source setup/env.sh
 bash setup/check_env.sh
@@ -39,8 +41,21 @@ bash setup/check_env.sh
 MAGMA は配布条件があるため、PCの場合は各自で取得してください。
 1. MAGMA v1.10 本体と `NCBI37.3.zip` を https://cncr.nl/research/magma/ から取得
 2. MSigDB v7.4 の Entrez 版 gmt を https://www.gsea-msigdb.org/ から取得（無料の利用登録が必要）
-3. `tools/magma/magma`、`tools/magma/NCBI37.3.gene.loc`、`tools/magma/msigdb.v7.4.entrez.gmt` に置く
-（macOS で「開発元を確認できない」と出たら `xattr -d com.apple.quarantine tools/magma/magma`）
+3. 本体を `bin/magma`、参照ファイルを `ref/NCBI37.3.gene.loc` と `ref/msigdb.v7.4.entrez.gmt` に置く（`chmod +x bin/magma`）
+（macOS で「開発元を確認できない」と出たら `xattr -d com.apple.quarantine bin/magma`）
+
+PLINK を自分でダウンロードした場合も、`bin/plink`、`bin/plink2` に置けば `check_env.sh` が認識します（`install_tools.sh` はダウンロードを省きます）。
+
+### check_env.sh の表示
+- `[OK]` 揃っている　`[!!]` 版が指定と違う（進んでよい。数値が少しずれることがある）
+- `[--]` 後の課題で使うもの、または使わない人もいるもの（今は進んでよい）
+- `[NG]` ないと始められないもの（PLINK とデータ）。表示された対処をしてからもう一度実行する
+
+### ホームディレクトリを汚さない
+`setup/` のスクリプトは、作業ディレクトリ `~/dstep-gwas-2026` の外には何も書きません。`~/.bashrc` などの設定も変えません。
+- `source setup/env.sh` の設定（PATH と、uv・pip・matplotlib のキャッシュの置き場所）は、その端末を閉じると消えます
+- ダウンロードとキャッシュは `.cache/`（約100MB、消してよい）、Python 本体は `.python/`、GWASLab は `.venv/` に入ります
+- 演習が終わったら、`~/dstep-gwas-2026` ごと削除すれば元通りです（必要な結果は先に取り出しておく）
 
 **事前準備はAIに頼らず自分で行ってください。** 何がどこに入ったかを自分で把握しておくことが、当日の検証の前提になります。
 
@@ -52,14 +67,16 @@ MAGMA は配布条件があるため、PCの場合は各自で取得してくだ
 | `data/high-ld-hg19.txt` | PCAで除外する高LD領域（24領域） | ★出典を記載 |
 
 ## ソフトウェア（版は固定）
-PLINK 1.9（20250819）、PLINK 2（20261208）、MAGMA v1.10、GWASLab 3.4.32
+PLINK 1.9（20250819）、PLINK 2（20261208）、MAGMA v1.10、GWASLab 3.4.32（Python 3.10）
+SHIROKANE では PLINK 1.9（20231211）、PLINK 2（2023年12月）を使う。どちらでもスライドの結果は同じ
 
 ## ディレクトリ構成
 ```
 PROMPT.md   チャットAIに最初に貼るプロンプト
 CLAUDE.md   Claude Code 用の同じ内容
 setup/      事前準備用スクリプト（make_bundle.sh は教員用）
-tools/      PLINK・MAGMA
+bin/        PLINK・PLINK 2・MAGMA（実行ファイル）
+ref/        MAGMA の参照ファイル（遺伝子位置・遺伝子セット）
 data/       演習データ
 scripts/    解析スクリプト（演習でAIと作り、自分で保存する）
 results/    counts.tsv など小さな結果
