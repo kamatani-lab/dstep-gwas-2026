@@ -3,6 +3,7 @@
 創薬データサイエンス概論・バイオデータプログラミング演習のGWAS解析用リポジトリ。
 （チャットAIで進める学生向けには、同じ内容を PROMPT.md に置いている。片方を変えたらもう片方も直す。）
 QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン・マッピング を行う。
+Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
 
 ## データ
 - 遺伝型: data/1KG.EAS.auto.snp.norm.nodup.split.rare002.common015.missing（PLINK bed形式、1000 Genomes東アジア人、常染色体）
@@ -11,11 +12,12 @@ QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン�
 - ゲノム座標は hg19 (GRCh37)
 
 ## ソフトウェア（版は固定）
-- bin/plink（PLINK 1.9, 20250819）, bin/plink2（PLINK 2, 20261208）。SHIROKANE では 20231211 と2023年12月版
+- bin/plink（PLINK 1.9, 20250819）, bin/plink2（PLINK 2, 20261208）。OS に合うものを公式サイト（s3.amazonaws.com/plink1-assets, plink2-assets）から取得する
 - bin/magma（MAGMA v1.10）, 遺伝子位置 ref/NCBI37.3.gene.loc, 遺伝子セット ref/msigdb.v7.4.entrez.gmt
 - Python: gwaslab-env（conda、Python 3.9、GWASLab 3.4.32、numpy 2 未満）
 - ソフトウェアは上の版だけを、このディレクトリの中（bin/, ref/, gwaslab-env/）に入れる。ほかのソフトウェアが必要なら私に聞く。
-- 実行ファイルは bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う。SHIROKANE では /share/dstep/tools_for_gwas のものを使う。
+- 実行ファイルは bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う。
+- 演習データは GitHub の Release（kamatani-lab/dstep-gwas-2026 の v1）から data/ に取得する。MAGMA と MSigDB は配布条件と登録があるので、私が自分で取得して置く。
 
 ## ルール
 - 作業はこのリポジトリの中だけで行う。ホームディレクトリの設定ファイル（~/.bashrc 等）は変更しない。
