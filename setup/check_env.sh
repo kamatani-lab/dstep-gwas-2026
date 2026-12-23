@@ -13,7 +13,7 @@ hint() {
   local f; f=$(find . -path ./.venv -prune -o -path ./.cache -prune -o -path ./bin -prune -o -type f -name "$1" -print 2>/dev/null | head -1)
   [ -n "$f" ] && printf '（%s にあります → mv %s bin/）' "$f" "$f"
 }
-# chk_tool <コマンド名> <期待する版の文字列> <表示名> <なければ ng/later>
+# chk_tool <コマンド名> <期待する版の文字列> <表示名> <なければ ng/later> [SHIROKANEの版の文字列]
 chk_tool() {
   local v
   if [ ! -e "bin/$1" ] && ! command -v "$1" >/dev/null; then
@@ -28,12 +28,13 @@ chk_tool() {
     "$4" "$3: 実行できません（${v:-出力なし}）。macOSなら xattr -d com.apple.quarantine bin/$1"; return
   fi
   if printf '%s' "$v" | grep -q "$2"; then ok "$3: $v"
+  elif [ -n "${5:-}" ] && printf '%s' "$v" | grep -q "$5"; then ok "$3: $v（SHIROKANEの版。スライドと同じ結果になることを確認済み）"
   else warn "$3: $v（指定の版と違う。スライドの数値と少しずれることがある）"; fi
 }
 
 echo "== ソフトウェア（bin/）"
-chk_tool plink  '19 Aug 2025' "PLINK 1.9" ng
-chk_tool plink2 '8 Dec 2026'  "PLINK 2"   ng
+chk_tool plink  '19 Aug 2025' "PLINK 1.9" ng '11 Dec 2023'
+chk_tool plink2 '8 Dec 2026'  "PLINK 2"   ng 'Dec 2023'
 chk_tool magma  'v1.10'       "MAGMA（課題9で使う）" later
 echo "== Python（課題8で使う）"
 gv=$(python -c 'import importlib.metadata as m; print(m.version("gwaslab"))' 2>/dev/null)  # gwaslab には __version__ がない

@@ -43,15 +43,24 @@ dl2() { dl "https://s3.amazonaws.com/plink2-assets/$1" "$2" 2>/dev/null || dl "h
 # macOSでGatekeeperにブロックされる場合
 [ "$OS" = Darwin ] && xattr -d com.apple.quarantine bin/plink bin/plink2 2>/dev/null || true
 
-# Python環境（uv があれば uv、なければ venv + pip）。SKIP_PYTHON=1 で省略
-if [ "${SKIP_PYTHON:-0}" = 1 ]; then
-  :
-elif command -v uv >/dev/null; then
-  uv venv --python 3.10 .venv
-  uv pip install --python .venv/bin/python -r setup/requirements.txt
-else
-  python3 -m venv .venv
-  .venv/bin/pip install -q -r setup/requirements.txt
+# Python環境（GWASLab 3.4.32 は Python 3.8〜3.10 でしか動かない）。SKIP_PYTHON=1 で省略
+# uv（Pythonごと用意するツール、1ファイル）を使う。なければ .cache/uv-bin に取ってくる（ホームには入れない）。
+UV_VERSION=0.11.32
+if [ "${SKIP_PYTHON:-0}" != 1 ]; then
+  UV=$(command -v uv || true)
+  if [ -z "$UV" ]; then
+    case "$OS-$ARCH" in
+      Linux-x86_64)  T=x86_64-unknown-linux-gnu ;;
+      Darwin-arm64)  T=aarch64-apple-darwin ;;
+      Darwin-x86_64) T=x86_64-apple-darwin ;;
+    esac
+    mkdir -p .cache/uv-bin
+    dl "https://github.com/astral-sh/uv/releases/download/$UV_VERSION/uv-$T.tar.gz" "$DL/uv.tar.gz"
+    tar -xzf "$DL/uv.tar.gz" -C .cache/uv-bin --strip-components 1
+    UV=$PWD/.cache/uv-bin/uv
+  fi
+  "$UV" venv --python 3.10 .venv          # Python 3.10 本体は .python/ に置かれる
+  "$UV" pip install --python .venv/bin/python -r setup/requirements.txt
 fi
 
 echo "完了。次は: source setup/env.sh && bash setup/check_env.sh"
