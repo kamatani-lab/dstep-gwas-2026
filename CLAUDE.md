@@ -22,7 +22,13 @@ Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
 ## ルール
 - 作業はこのリポジトリの中だけで行う。ホームディレクトリの設定ファイル（~/.bashrc 等）は変更しない。
 - コマンドは scripts/ 以下に番号付きのシェルスクリプト（01_qc.sh など）として保存し、そこから実行する。
-- 出力は qc/, pca/, association_test/, post_gwas/, finemap/ に置く。
+- 出力先とファイル名は次のとおり（スライドの直接入力と同じ）。
+  - qc/: 統計量は plink_results.*、外れ値は high_het.sample、QC済みデータは sample_data.clean.*
+  - pca/: PCA は sample_data.*、全員の投影は sample_data_projected.sscore
+  - association_test/: 関連解析は sample_data.*（sample_data.B1.glm.firth と .ssf.tsv）
+  - viz/: マンハッタン・QQプロットは B1.mqq.png
+  - post_gwas/: MAGMA は sample_data.*
+  - finemap/: ファイン・マッピングの結果
 - 各ステップの後、サンプル数とバリアント数を results/counts.tsv に1行追記する（値はPLINKの.logから取り、どのログかも書く）。
 - QC閾値・共変量にするPCの数などの解析上の判断は、勝手に決めない。候補と根拠を示して私に選ばせる。
 - ファイルを削除する前に必ず確認を求める。
