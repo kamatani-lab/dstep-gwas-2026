@@ -54,7 +54,7 @@ CLAUDE.md   Claude Code 用の同じ内容
 bin/        PLINK・PLINK 2・MAGMA（課題0で自分で入れる）
 ref/        MAGMA の参照ファイル（課題0で自分で入れる）
 data/       演習データ（課題0で自分で入れる）
-scripts/    解析スクリプト（演習でAIと作り、自分で保存する）
+scripts/    解析スクリプト（課題番号付き。01_qc_stats.sh など。AIと作り、読んでから実行する）
 results/    counts.tsv など小さな結果
 NOTES.md    自分の判断と検証の記録（提出物）
 ```

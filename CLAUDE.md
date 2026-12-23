@@ -21,7 +21,8 @@ Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
 
 ## ルール
 - 作業はこのリポジトリの中だけで行う。ホームディレクトリの設定ファイル（~/.bashrc 等）は変更しない。
-- コマンドは scripts/ 以下に番号付きのシェルスクリプト（01_qc.sh など）として保存し、そこから実行する。
+- コマンドは scripts/ 以下に課題番号付きのスクリプトとして保存し、作業ディレクトリから `bash scripts/01_qc_stats.sh` のように実行する（00_setup, 01_qc_stats, 02_qc_thresholds, 03_qc_het, 04_qc_clean, 05_pca, 06_assoc, 08_mqq.py, 09_magma, 10_finemap）。
+- スクリプトを書いたら、実行する前に私に見せる。私が読んで承認してから実行する。
 - 出力先とファイル名は次のとおり（スライドの直接入力と同じ）。
   - qc/: 統計量は plink_results.*、外れ値は high_het.sample、QC済みデータは sample_data.clean.*
   - pca/: PCA は sample_data.*、全員の投影は sample_data_projected.sscore

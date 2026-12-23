@@ -10,6 +10,7 @@ qc/
 pca/
 association_test/
 post_gwas/
+viz/
 finemap/
 *.bed
 *.bim
