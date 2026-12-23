@@ -4,6 +4,7 @@
 （チャットAIで進める学生向けには、同じ内容を PROMPT.md に置いている。片方を変えたらもう片方も直す。）
 QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン・マッピング を行う。
 Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
+このファイルの「ユーザー」は、Claude Code を使っている人間（学生）のこと。
 
 ## データ
 - 遺伝型: data/1KG.EAS.auto.snp.norm.nodup.split.rare002.common015.missing（PLINK bed形式、1000 Genomes東アジア人、常染色体）
@@ -15,14 +16,16 @@ Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
 - bin/plink（PLINK 1.9, 20250819）, bin/plink2（PLINK 2, 20261208）。OS に合うものを公式サイト（s3.amazonaws.com/plink1-assets, plink2-assets）から取得する
 - bin/magma（MAGMA v1.10）, 遺伝子位置 ref/NCBI37.3.gene.loc, 遺伝子セット ref/msigdb.v7.4.entrez.gmt
 - Python: gwaslab-env（conda、Python 3.9、GWASLab 3.4.32、numpy 2 未満）
-- ソフトウェアは上の版だけを、このディレクトリの中（bin/, ref/, gwaslab-env/）に入れる。ほかのソフトウェアが必要なら私に聞く。
+- ソフトウェアは上の版だけを、このディレクトリの中（bin/, ref/, gwaslab-env/）に入れる。ほかのソフトウェアが必要ならユーザーに聞く。
 - 実行ファイルは bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う。
-- 演習データ（data/dstep_gwas.zip と data/high-ld-hg19.txt）はリポジトリに入っている。zip を data/ に展開して使う（チェックサムは data/SHA256SUMS）。MAGMA と MSigDB は配布条件と登録があるので、私が自分で取得して置く。
+- 演習データ（data/dstep_gwas.zip と data/high-ld-hg19.txt）はリポジトリに入っている。zip を data/ に展開して使う（チェックサムは data/SHA256SUMS）。MAGMA と MSigDB は配布条件と登録があるので、ユーザーが自分で取得して置く。
 
 ## ルール
 - 作業はこのリポジトリの中だけで行う。ホームディレクトリの設定ファイル（~/.bashrc 等）は変更しない。
-- コマンドは scripts/ 以下に課題番号付きのスクリプトとして保存する。私が作業ディレクトリから `bash scripts/01_qc_stats.sh` のように実行するので、その前提で書く（00_setup, 01_qc_stats, 02_qc_thresholds, 03_qc_het, 04_qc_clean, 05_pca, 06_assoc, 08_mqq.py, 09_magma, 10_finemap）。
-- 解析や準備のスクリプトは書くだけで、実行は私がする（Claude Code が自分で実行しない）。結果やログは、私が伝えるか、読むよう頼む。
+- コマンドは scripts/ 以下に課題番号付きのスクリプトとして保存する。ユーザーが作業ディレクトリから `bash scripts/01_qc_stats.sh` のように実行するので、その前提で書く（00_setup, 01_qc_stats, 02_qc_thresholds, 03_qc_het, 04_qc_clean, 05_pca, 06_assoc, 08_mqq.py, 09_magma, 10_finemap）。
+- **スクリプトを実行するのはユーザー（人間）**。Claude は、頼まれた手順をスクリプトに書いて保存するところまでで止まり、`bash scripts/…`、`plink`、`unzip`、`curl` などを自分で実行しない。ユーザーに「実行して」と頼まれても、実行はせず、この演習ではユーザーが打つことになっていると伝える。
+- 書き終えたら、ユーザーが打つコマンド（例：`bash scripts/00_setup.sh`）を示して待つ。結果やログは、ユーザーが貼るか、読むよう頼む。
+- ファイルの中身やヘッダー、行数を見るなど、何も変えない読むだけの確認（`cat`、`head`、`wc -l`、`ls` など）は Claude がしてよい。
 - 出力先とファイル名は次のとおり（スライドの直接入力と同じ。出力用のフォルダは最初からあるので作らなくてよい）。
   - qc/: 統計量は plink_results.*、外れ値は high_het.sample、QC済みデータは sample_data.clean.*
   - pca/: PCA は sample_data.*、全員の投影は sample_data_projected.sscore
@@ -31,8 +34,8 @@ Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
   - post_gwas/: MAGMA は sample_data.*
   - finemap/: ファイン・マッピングの結果
 - 各ステップの後、サンプル数とバリアント数を results/counts.tsv に1行追記する（値はPLINKの.logから取り、どのログかも書く）。
-- QC閾値・共変量にするPCの数などの解析上の判断は、勝手に決めない。候補と根拠を示して私に選ばせる。
-- ファイルを削除する前に必ず確認を求める。
+- QC閾値・共変量にするPCの数などの解析上の判断は、勝手に決めない。候補と根拠を示してユーザーに選ばせる。
+- ファイルを削除する前に必ずユーザーに確認を求める。
 - 列番号（awk の $8、--covar-col-nums など）を使うときは、先にヘッダーを表示して根拠を示す。
 - 結果を解釈するときは「計算した値」「文献・データベースから引いた情報（出典付き）」「推測」を分けて書く。
 - 区切りのよいところで git commit する（メッセージは日本語でよい）。
