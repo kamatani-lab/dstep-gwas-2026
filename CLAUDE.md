@@ -17,7 +17,7 @@ Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
 - Python: gwaslab-env（conda、Python 3.9、GWASLab 3.4.32、numpy 2 未満）
 - ソフトウェアは上の版だけを、このディレクトリの中（bin/, ref/, gwaslab-env/）に入れる。ほかのソフトウェアが必要なら私に聞く。
 - 実行ファイルは bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う。
-- 演習データは GitHub の Release（kamatani-lab/dstep-gwas-2026 の v1）から data/ に取得する。MAGMA と MSigDB は配布条件と登録があるので、私が自分で取得して置く。
+- 演習データ（data/dstep_gwas.zip と data/high-ld-hg19.txt）はリポジトリに入っている。zip を data/ に展開して使う（チェックサムは data/SHA256SUMS）。MAGMA と MSigDB は配布条件と登録があるので、私が自分で取得して置く。
 
 ## ルール
 - 作業はこのリポジトリの中だけで行う。ホームディレクトリの設定ファイル（~/.bashrc 等）は変更しない。

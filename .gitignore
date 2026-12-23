@@ -30,3 +30,7 @@ finemap/*
 gwaslab-env/
 __pycache__/
 .DS_Store
+# 演習データ（zip と高LD領域）だけは配布する。展開したファイルは管理しない
+!data/dstep_gwas.zip
+!data/high-ld-hg19.txt
+!data/SHA256SUMS

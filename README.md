@@ -1,7 +1,7 @@
 # DSTEP 2026 GWAS演習
 
 創薬データサイエンス概論「バイオデータプログラミング演習：全ゲノム関連解析（GWAS）」の配布物です。
-データとソフトウェアは **GitHub（このリポジトリと Releases）** と **SHIROKANE（`/share/dstep/{data,tools}_for_gwas`）** の両方にあります。どちらから始めても、同じディレクトリ構成 `~/dstep-gwas-2026` になります。
+データとソフトウェアは **GitHub（このリポジトリ。データは `data/` に入っています）** と **SHIROKANE（`/share/dstep/{data,tools}_for_gwas`）** の両方にあります。どちらから始めても、同じディレクトリ構成 `~/dstep-gwas-2026` になります。
 
 ## 演習の進め方
 各課題は、次のどちらの方法で進めてもかまいません。どちらの場合も、**結果を自分の手で確かめる**ことが課題です。
@@ -26,7 +26,7 @@ cd ~/dstep-gwas-2026
 |---|---|---|---|
 | `bin/` | plink, plink2, magma | `/share/dstep/tools_for_gwas` からリンク（magma は zip から展開） | 公式サイトから取得 |
 | `ref/` | NCBI37.3.gene.loc, msigdb.v7.4.entrez.gmt | 同上 | 各自で取得（下記） |
-| `data/` | 演習データ | `/share/dstep/data_for_gwas` からコピー | GitHub Releases から取得 |
+| `data/` | 演習データ | clone した `data/dstep_gwas.zip` を展開（`/share/dstep/data_for_gwas` にも同じものがある） | 同じ |
 | `gwaslab-env/` | GWASLab 3.4.32（Python 3.9） | conda で作る（または Colab を使う） | 同じ |
 
 `bin/` のコマンドを使うには、ログインのたびに作業ディレクトリで `export PATH=$PWD/bin:$PATH` を打ちます。
@@ -53,7 +53,7 @@ PROMPT.md   チャットAIに最初に貼るプロンプト
 CLAUDE.md   Claude Code 用の同じ内容
 bin/        PLINK・PLINK 2・MAGMA（課題0で自分で入れる）
 ref/        MAGMA の参照ファイル（課題0で自分で入れる）
-data/       演習データ（課題0で自分で入れる）
+data/       演習データ（dstep_gwas.zip と high-ld-hg19.txt が入っている。課題0で zip を展開する）
 scripts/    解析スクリプト（課題番号付き。01_qc_stats.sh など。AIと作り、読んでから実行する）
 qc/  pca/  association_test/  viz/  post_gwas/  finemap/
             各課題の出力（空のフォルダが入っている。中身はgitで管理しない）
