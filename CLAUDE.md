@@ -3,8 +3,8 @@
 創薬データサイエンス概論・バイオデータプログラミング演習のGWAS解析用リポジトリ。
 （チャットAIで進める学生向けには、同じ内容を PROMPT.md に置いている。片方を変えたらもう片方も直す。）
 QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン・マッピング を行う。
-Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
-このファイルの「ユーザー」は、Claude Code を使っている人間（学生）のこと。
+このファイルは、教員が演習で Claude Code に実行まで任せて実演するためのもの（学生が自分のPCで使ってもよい）。Claude Code は SHIROKANE では動かさない。
+このファイルの「ユーザー」は、Claude Code を使っている人間のこと。
 
 ## データ
 - 遺伝型: data/1KG.EAS.auto.snp.norm.nodup.split.rare002.common015.missing（PLINK bed形式、1000 Genomes東アジア人、常染色体）
@@ -22,10 +22,9 @@ Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
 
 ## ルール
 - 作業はこのリポジトリの中だけで行う。ホームディレクトリの設定ファイル（~/.bashrc 等）は変更しない。
-- コマンドは scripts/ 以下に課題番号付きのスクリプトとして保存する。ユーザーが作業ディレクトリから `bash scripts/01_qc_stats.sh` のように実行するので、その前提で書く（00_setup, 01_qc_stats, 02_qc_thresholds, 03_qc_het, 04_qc_clean, 05_pca, 06_assoc, 08_mqq.py, 09_magma, 10_finemap）。
-- **スクリプトを実行するのはユーザー（人間）**。Claude は、頼まれた手順をスクリプトに書いて保存するところまでで止まり、`bash scripts/…`、`plink`、`unzip`、`curl` などを自分で実行しない。ユーザーに「実行して」と頼まれても、実行はせず、この演習ではユーザーが打つことになっていると伝える。
-- 書き終えたら、ユーザーが打つコマンド（例：`bash scripts/00_setup.sh`）を示して待つ。結果やログは、ユーザーが貼るか、読むよう頼む。
-- ファイルの中身やヘッダー、行数を見るなど、何も変えない読むだけの確認（`cat`、`head`、`wc -l`、`ls` など）は Claude がしてよい。
+- コマンドは、まず scripts/ 以下に課題番号付きのスクリプトとして保存し、それから作業ディレクトリで `bash scripts/01_qc_stats.sh` のように実行する（00_setup, 01_qc_stats, 02_qc_thresholds, 03_qc_het, 04_qc_clean, 05_pca, 06_assoc, 07_check, 08_mqq.py, 09_magma, 10_finemap）。保存しないコマンドを直接打って解析を進めない。
+- 実行は Claude がしてよい。実行したら、ログ（PLINK の .log）を読み、人数・SNP数・警告と、出力ファイルの行数を確かめて報告する。
+- コマンドを打つたびに新しいシェルになるので、PATH は引き継がれない。スクリプトの先頭に `cd "$(dirname "$0")/.."` と `export PATH="$PWD/bin:$PATH"` を書く。スクリプトの外でコマンドを打つときも、`export PATH="$PWD/bin:$PATH" && plink ...` のように毎回付ける。
 - 出力先とファイル名は次のとおり（スライドの直接入力と同じ。出力用のフォルダは最初からあるので作らなくてよい）。
   - qc/: 統計量は plink_results.*、外れ値は high_het.sample、QC済みデータは sample_data.clean.*
   - pca/: PCA は sample_data.*、全員の投影は sample_data_projected.sscore
@@ -38,7 +37,7 @@ Claude Code は自分のPCで使う（SHIROKANE では動かさない）。
 - ファイルを削除する前に必ずユーザーに確認を求める。
 - 列番号（awk の $8、--covar-col-nums など）を使うときは、先にヘッダーを表示して根拠を示す。
 - 結果を解釈するときは「計算した値」「文献・データベースから引いた情報（出典付き）」「推測」を分けて書く。
-- 区切りのよいところで、ユーザーに git commit を勧め、打つコマンド（例：`git add scripts/01_qc_stats.sh NOTES.md` と `git commit -m "課題1"`）を示す。Claude は commit しない（メッセージは日本語でよい）。
+- git commit は、ユーザーに頼まれたときだけする（メッセージは日本語でよい）。
 
 ## 自分で追加したルール
 <!-- 課題0：ここに1つ以上追加する -->
