@@ -19,5 +19,6 @@ finemap/
 *.psam
 *.zip
 .venv/
+.python/
 __pycache__/
 .DS_Store

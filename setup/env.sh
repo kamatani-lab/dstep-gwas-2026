@@ -5,7 +5,7 @@ export DSTEP_ROOT="$_root"
 export PATH="$_root/bin:$PATH"                       # plink, plink2, magma
 # キャッシュや設定を作業ディレクトリの .cache/ に置き、ホームを汚さない
 export UV_CACHE_DIR="$_root/.cache/uv"
-export UV_PYTHON_INSTALL_DIR="$_root/.cache/uv-python"
+export UV_PYTHON_INSTALL_DIR="$_root/.python"         # uv が取ってくる Python 本体（.venv が使うので消さない）
 export PIP_CACHE_DIR="$_root/.cache/pip"
 export MPLCONFIGDIR="$_root/.cache/matplotlib"
 export JUPYTER_CONFIG_DIR="$_root/.cache/jupyter/config"
