@@ -13,7 +13,8 @@ chk_ver() {  # chk_ver <コマンド> <期待する日付> <表示名>
 }
 chk_ver plink  '19 Aug 2025' "PLINK 1.9"
 chk_ver plink2 '8 Dec 2026'  "PLINK 2"
-python -c 'import gwaslab,sys; assert gwaslab.__version__.startswith("3.4.32")' 2>/dev/null && ok "GWASLab 3.4.32" || ng "GWASLab → bash setup/install_tools.sh"
+gv=$(python -c 'import importlib.metadata as m; print(m.version("gwaslab"))' 2>/dev/null)  # gwaslab には __version__ がない
+[ "$gv" = 3.4.32 ] && ok "GWASLab $gv" || ng "GWASLab（現在: ${gv:-なし}）→ bash setup/install_tools.sh"
 [ -x tools/magma/magma ] && ok "MAGMA" || ng "MAGMA → READMEの手順で tools/magma/ に配置"
 [ -f tools/magma/NCBI37.3.gene.loc ] && ok "NCBI37.3.gene.loc" || ng "NCBI37.3.gene.loc → READMEの手順"
 ls tools/magma/msigdb*.gmt >/dev/null 2>&1 && ok "MSigDB gmt" || ng "MSigDB → READMEの手順"
