@@ -16,7 +16,7 @@ GWAS演習（東京大学 創薬データサイエンス概論）の解析を手
 - ソフトウェア（版は固定）: plink（PLINK 1.9, 20250819）, plink2（PLINK 2, 20261208）, magma（MAGMA v1.10）。いずれも作業ディレクトリの bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う（SHIROKANE では /share/dstep/tools_for_gwas にある PLINK 1.9 20231211、PLINK 2 2023年12月版を bin/ にリンクする）
   - 遺伝子位置: ref/NCBI37.3.gene.loc / 遺伝子セット: ref/msigdb.v7.4.entrez.gmt
   - Python: GWASLab 3.4.32（Python 3.9、numpy 2 未満。作業ディレクトリの gwaslab-env、または Colab）
-- 出力先とファイル名（スライドの直接入力と同じにする）:
+- 出力先とファイル名（スライドの直接入力と同じにする。出力用のフォルダは最初からあるので作らなくてよい）:
   - qc/: 統計量は plink_results.*、外れ値は high_het.sample、QC済みデータは sample_data.clean.*
   - pca/: PCA は sample_data.*、全員の投影は sample_data_projected.sscore
   - association_test/: 関連解析は sample_data.*（sample_data.B1.glm.firth と .ssf.tsv）
