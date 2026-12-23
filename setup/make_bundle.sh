@@ -14,14 +14,15 @@ mkdir -p "$DEST"
 cd "$DEST"
 bash setup/download_data.sh "$DATA_SRC"
 SKIP_PYTHON=1 bash setup/install_tools.sh
-mkdir -p tools/magma
+T=$(mktemp -d)
 for z in magma_v1.10.zip NCBI37.3.zip; do
-  [ -f "$MAGMA_SRC/$z" ] && unzip -o -q "$MAGMA_SRC/$z" -d tools/magma
+  [ -f "$MAGMA_SRC/$z" ] && unzip -o -q "$MAGMA_SRC/$z" -d "$T"
 done
 for f in magma NCBI37.3.gene.loc msigdb.v7.4.entrez.gmt; do
-  [ -f "$MAGMA_SRC/$f" ] && cp "$MAGMA_SRC/$f" tools/magma/
+  [ -f "$MAGMA_SRC/$f" ] && cp "$MAGMA_SRC/$f" "$T/"
 done
-[ -f tools/magma/README ] && mv tools/magma/README tools/magma/README_magma
+[ -f "$T/magma" ] && cp "$T/magma" bin/ && chmod +x bin/magma
+cp "$T"/NCBI37.3.gene.loc "$T"/msigdb*.gmt ref/ 2>/dev/null || true
 chmod -R a+rX "$DEST"
 echo "配布一式を作成しました: $DEST"
 echo "★学生はPython環境（GWASLab）を各自 bash setup/install_tools.sh で作る。"

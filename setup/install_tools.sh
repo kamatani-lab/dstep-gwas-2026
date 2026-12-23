@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
-# PLINK 1.9 / PLINK 2 を tools/bin に配置し、GWASLab用のPython環境を .venv に作る。
+# PLINK 1.9 / PLINK 2 を bin/ に配置し、GWASLab用のPython環境を .venv に作る。
+# 作業ディレクトリの外には何も書かない（ダウンロードやキャッシュは .cache/ に置く）。
 # 版は演習全体で固定する（変更しないこと）。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$PWD
-mkdir -p tools/bin tools/plink tools/plink2
+. setup/env.sh     # キャッシュの置き場所を .cache/ にする
+DL=.cache/download
+mkdir -p bin $DL
 
 PLINK1_DATE=20250819
 PLINK2_DATE=20261208   # 2025年版の20251205はもう配布されていない
@@ -28,19 +31,17 @@ dl() { curl -fL --retry 3 -o "$2" "$1"; }
 # 新しい版が出ると古い版は alpha7/ 以下に移されるので、両方を試す
 dl2() { dl "https://s3.amazonaws.com/plink2-assets/$1" "$2" 2>/dev/null || dl "https://s3.amazonaws.com/plink2-assets/alpha7/$1" "$2"; }
 
-# 既に PLINK があればダウンロードしない（SHIROKANE配布一式など）
-[ -x tools/plink/plink ] || {
-  dl "https://s3.amazonaws.com/plink1-assets/$P1" "tools/plink/$P1"
-  unzip -o -q "tools/plink/$P1" -d tools/plink
+# 既に bin/ に PLINK があればダウンロードしない（SHIROKANE配布一式や、自分で置いた場合）
+[ -x bin/plink ] || {
+  dl "https://s3.amazonaws.com/plink1-assets/$P1" "$DL/$P1"
+  unzip -o -q "$DL/$P1" plink -d bin
 }
-[ -x tools/plink2/plink2 ] || {
-  dl2 "$P2" "tools/plink2/$P2"
-  unzip -o -q "tools/plink2/$P2" -d tools/plink2
+[ -x bin/plink2 ] || {
+  dl2 "$P2" "$DL/$P2"
+  unzip -o -q "$DL/$P2" plink2 -d bin
 }
-ln -sf ../plink/plink   tools/bin/plink    # 相対リンク（cp -r しても壊れない）
-ln -sf ../plink2/plink2 tools/bin/plink2
 # macOSでGatekeeperにブロックされる場合
-[ "$OS" = Darwin ] && xattr -d com.apple.quarantine tools/plink/plink tools/plink2/plink2 2>/dev/null || true
+[ "$OS" = Darwin ] && xattr -d com.apple.quarantine bin/plink bin/plink2 2>/dev/null || true
 
 # Python環境（uv があれば uv、なければ venv + pip）。SKIP_PYTHON=1 で省略
 if [ "${SKIP_PYTHON:-0}" = 1 ]; then
