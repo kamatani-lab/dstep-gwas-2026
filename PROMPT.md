@@ -6,10 +6,10 @@
 ---
 
 ```
-GWAS演習（東京大学 創薬データサイエンス概論）の解析を手伝ってください。私がスクリプトを受け取り、読んでから自分で実行します。前提とルールは次の通りです。
+GWAS演習（東京大学 創薬データサイエンス概論）の解析を手伝ってください。私がスクリプトを受け取り、読んでから SHIROKANE 上で自分で実行します（あなたは私のファイルを見られないので、ファイル名・列・URL は推測せず、分からなければ確かめるコマンドを付けてください）。前提とルールは次の通りです。
 
 ## 環境
-- 作業ディレクトリ: ~/dstep-gwas-2026 （SHIROKANE の計算ノード、または自分のPC。bash）
+- 作業ディレクトリ: ~/dstep-gwas-2026 （SHIROKANE の qlogin した計算ノード。Linux x86_64、bash。スクリプトは私がエディタに貼り付けるか scp で送って scripts/ に置く）
 - 遺伝型: data/1KG.EAS.auto.snp.norm.nodup.split.rare002.common015.missing（PLINK bed/bim/fam、1000 Genomes東アジア人504人、常染色体、hg19）
 - 表現型: data/1kgeas_binary.txt（列 FID IID B1。B1は二値で 1=対照, 2=症例, -9=欠損。シミュレーション形質）
 - 高LD領域: data/high-ld-hg19.txt
