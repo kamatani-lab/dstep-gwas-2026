@@ -35,11 +35,13 @@ cd ~/dstep-gwas-2026
 mkdir -p bin ref
 ```
 MAGMA と MSigDB は配布条件と利用登録があるので、自分で取得して置きます（エージェントはログインできません）。
-1. **MAGMA v1.10** の自分のOS用の本体と、遺伝子位置 `NCBI37.3.zip` を https://cncr.nl/research/magma/ から取得し、`bin/magma` と `ref/NCBI37.3.gene.loc` に置く
+1. **MAGMA v1.10** の自分のOS用の本体（Apple シリコンの Mac は下の4）と、遺伝子位置 `NCBI37.3.zip` を https://cncr.nl/research/magma/ から取得し、`bin/magma` と `ref/NCBI37.3.gene.loc` に置く
 2. **MSigDB** の最新のヒト・Entrez 版（例 `msigdb.v2026.2.Hs.entrez.gmt`）を https://www.gsea-msigdb.org/gsea/msigdb から取得し（無料の利用登録が必要）、`ref/` に置く
    - `symbols` 版は遺伝子IDが MAGMA の Entrez ID と合わず、`Mm` はマウス用なので使えません
    - SHIROKANE の共有フォルダにあるのは v7.4（`msigdb.v7.4.entrez.gmt`）です。版が違うと、遺伝子セットの上位や数は少し変わります（遺伝子レベルの結果は変わりません）
 3. macOS で `magma` が「開発元を確認できない」と止められたら、`xattr -d com.apple.quarantine bin/magma`
+4. **Apple シリコン（arm）の Mac では、配布されている MAGMA のバイナリが動きません。** 同じページからソース版を取得し、コンパイルして `bin/magma` を作ります。手順はソースに付属の説明に従います。コンパイルはエージェントに頼んでもかまいません
+   > 作業ディレクトリに置いた MAGMA v1.10 のソース（zip）を作業ディレクトリの中で展開し、付属の説明に従ってこのMacでコンパイルする手順を `scripts/00_magma_build.sh` に書いて、実行して。できた実行ファイルを `bin/magma` に置き、`bin/magma` を引数なしで実行して "No arguments specified." と出るか確かめて報告して。コンパイラなど足りないものがあれば、入れる前に私に聞いて。作業ディレクトリの外は変えないで
 
 このあと、作業ディレクトリ `~/dstep-gwas-2026` でエージェントを起動します（Claude Code なら `claude`）。`CLAUDE.md` が自動で読まれ、データの場所、ソフトの版、出力先、スクリプト名、ルール（閾値は人に選ばせる、列番号はヘッダーで確かめる、など）が伝わります。
 `CLAUDE.md` の「自分で追加したルール」に、自分のルールを1つ以上書き足してから始めてください。
@@ -160,6 +162,7 @@ uv pip install --python gwaslab-env "gwaslab==3.4.32" "numpy<2"
 - **つまずき：SNP の ID の作り方。** ssf の列から `chr:pos:effect:other` で ID を作ると、`.bim` の ID（`chr:pos:REF:ALT`）と 22% しか一致しません（effect が REF か ALT かが SNP ごとに違うため）。`.glm.firth` の ID 列（3列目）と P 列（15列目）を使えば 100% 一致します
 - `.glm.firth` の8列目は `OMITTED` で、P 値ではありません（ssf では8列目が P 値）。ファイルを替えるときに列番号を取り違えやすいので、ヘッダーを見て確かめます
 - `--pval` の `N=` は、関連解析に実際に使われた人数の **498** です（500 ではない）
+- Apple シリコンの Mac で `bin/magma` が動かないときは、配布バイナリを使っていないか確かめます（「2. 人がやる準備」の4。ソースからのコンパイルが必要）
 - 参照ファイル：遺伝子位置は `ref/NCBI37.3.gene.loc`、遺伝子セットは `ref/` に置いた Hs・Entrez 版の gmt
 
 #### 課題10（発展）：ファイン・マッピング
