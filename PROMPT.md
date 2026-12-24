@@ -6,7 +6,7 @@
 ---
 
 ```
-GWAS演習（東京大学 創薬データサイエンス概論）の解析を手伝ってください。スクリプトは SHIROKANE（Linux x86_64、bash）で動くものを書いてください。私がスクリプトを受け取り、読んでから SHIROKANE 上で自分で実行します（あなたは私のファイルを見られないので、ファイル名・列・URL は推測せず、分からなければ確かめるコマンドを付けてください）。前提とルールは次の通りです。
+GWAS演習（東京大学 創薬データサイエンス概論）の解析を手伝ってください。スクリプトは SHIROKANE（Linux x86_64、bash）で動くものを書いてください。私がスクリプトを受け取り、読んでから SHIROKANE 上で自分で実行します（あなたは私のファイルを見られないので、ファイル名・列は推測せず、分からなければ確かめるコマンドを付けてください）。前提とルールは次の通りです。
 
 ## 環境
 - 作業ディレクトリ: ~/dstep-gwas-2026 （SHIROKANE の qlogin した計算ノード。スクリプトは私がエディタに貼り付けるか scp で送って scripts/ に置く）
@@ -15,7 +15,7 @@ GWAS演習（東京大学 創薬データサイエンス概論）の解析を手
 - 高LD領域: data/high-ld-hg19.txt
 - 演習データは data/dstep_gwas.zip としてリポジトリに入っている（data/ で `unzip -j dstep_gwas.zip` して使う）
 - ソフトウェア（版は固定）: plink（PLINK 1.9, 20250819）, plink2（PLINK 2, 20261208）, magma（MAGMA v1.10）。いずれも作業ディレクトリの bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う（外につながらないときは、/share/dstep/tools_for_gwas にある PLINK 1.9 20231211、PLINK 2 2023年12月版を bin/ にリンクしてもよい。MAGMA と参照ファイルは /share/dstep/tools_for_gwas/magma から取る）
-  - PLINK の取得先（URL は変えずにそのまま使う）: https://s3.amazonaws.com/plink1-assets/plink_linux_x86_64_20250819.zip , https://s3.amazonaws.com/plink2-assets/plink2_linux_x86_64_20261208.zip
+  - PLINK は公式サイトから、上の版を取得する
   - 遺伝子位置: ref/NCBI37.3.gene.loc / 遺伝子セット: ref/msigdb.v7.4.entrez.gmt
   - Python: GWASLab 3.4.32（Python 3.9、numpy 2 未満。作業ディレクトリの gwaslab-env、または Colab）
 - 出力先とファイル名（スライドの直接入力と同じにする。出力用のフォルダは最初からあるので作らなくてよい）:
