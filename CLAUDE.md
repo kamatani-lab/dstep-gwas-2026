@@ -20,6 +20,12 @@ QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン�
 - 実行ファイルは bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う。
 - 演習データ（data/dstep_gwas.zip と data/high-ld-hg19.txt）はリポジトリに入っている。zip を data/ に展開して使う（チェックサムは data/SHA256SUMS）。MAGMA と MSigDB は配布条件と登録があるので、ユーザーが自分で取得して置く。
 
+## 準備のヒント（つまずいた点。完成した手順ではない）
+- PLINK は公式サイトのほか、公式 GitHub（chrchang/plink-ng）の Releases にも stable 版がある。URL は推測せず、実在を確かめてから使う。
+- MAGMA の配布の Mac 版バイナリは Apple シリコンでは動かない。公式 GitHub（cadeleeuw/MAGMA）のソースからビルドする。同梱の古い Eigen は arm64 でベクトル化のコードが通らない。NCBI37.3.gene.loc も同じリポジトリにある。
+- GWASLab 3.4.32 が依存する pysam 0.19.1 はソースからビルドされることがあり、新しい setuptools では失敗する。
+- susieR などの R パッケージは、作業ディレクトリの中（例 bin/Rlib）に入れ、その場所を指定して使う。
+
 ## ルール
 - 作業はこのリポジトリの中だけで行う。ホームディレクトリの設定ファイル（~/.bashrc 等）は変更しない。
 - コマンドは、まず scripts/ 以下に課題番号付きのスクリプトとして保存し、それから作業ディレクトリで `bash scripts/01_qc_stats.sh` のように実行する（00_setup, 01_qc_stats, 02_qc_thresholds, 03_qc_het, 04_qc_clean, 05_pca, 06_assoc, 07_check, 08_mqq.py, 09_magma, 10_finemap）。保存しないコマンドを直接打って解析を進めない。

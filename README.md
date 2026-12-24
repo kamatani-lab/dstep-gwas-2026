@@ -6,15 +6,8 @@ QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン�
 この README は、**自分のPCでエージェントAI（Claude Code など）に実行まで任せて、最後まで進める**ための手順書です。
 演習当日のつまずき（AIが作った URL が 404 になる、図が空になる、PCA が不安定になる、など）と、その対処も書いてあります。
 
-## 3つの進め方
-| 進め方 | 実行する場所 | AIに渡す前提 | 手順 |
-|---|---|---|---|
-| **エージェントAI**（この README） | 自分のPC（Mac・Linux・WSL2） | `CLAUDE.md`（起動時に自動で読まれる） | 下の「エージェントで進める」 |
-| チャットAI（Gemini など） | SHIROKANE（`qlogin` した計算ノード） | `PROMPT.md` を会話の最初に貼る | スライドの各課題の「AIへの依頼例」 |
-| 手で打つ | SHIROKANE | なし | スライドの各課題の「直接入力」 |
-
-- **SHIROKANE 上ではエージェントを動かしません。**
-- どの進め方でも結果は同じになるはずです。下の「期待される値」と見比べてください。
+## はじめに
+- 結果は、下の「期待される値」と見比べてください。
 - 今回のデータは公開データとシミュレーション形質だけなので、AIに見せてかまいません。研究で扱う個人の遺伝情報・臨床情報は、原則AIに見せないでください。
 
 ---
@@ -38,7 +31,6 @@ MAGMA と MSigDB は配布条件と利用登録があるので、自分で取得
 1. **MAGMA v1.10** の自分のOS用の本体（Apple シリコンの Mac は下の4）と、遺伝子位置 `NCBI37.3.zip` を https://cncr.nl/research/magma/ から取得し、`bin/magma` と `ref/NCBI37.3.gene.loc` に置く
 2. **MSigDB** の最新のヒト・Entrez 版（例 `msigdb.v2026.2.Hs.entrez.gmt`）を https://www.gsea-msigdb.org/gsea/msigdb から取得し（無料の利用登録が必要）、`ref/` に置く
    - `symbols` 版は遺伝子IDが MAGMA の Entrez ID と合わず、`Mm` はマウス用なので使えません
-   - SHIROKANE の共有フォルダにあるのは v7.4（`msigdb.v7.4.entrez.gmt`）です。版が違うと、遺伝子セットの上位や数は少し変わります（遺伝子レベルの結果は変わりません）
 3. macOS で `magma` が「開発元を確認できない」と止められたら、`xattr -d com.apple.quarantine bin/magma`
 4. **Apple シリコン（arm）の Mac では、配布されている MAGMA のバイナリが動きません。** 同じページからソース版を取得し、コンパイルして `bin/magma` を作ります。手順はソースに付属の説明に従います。コンパイルはエージェントに頼んでもかまいません
    > 作業ディレクトリに置いた MAGMA v1.10 のソース（zip）を作業ディレクトリの中で展開し、付属の説明に従ってこのMacでコンパイルする手順を `scripts/00_magma_build.sh` に書いて、実行して。できた実行ファイルを `bin/magma` に置き、`bin/magma` を引数なしで実行して "No arguments specified." と出るか確かめて報告して。コンパイラなど足りないものがあれば、入れる前に私に聞いて。作業ディレクトリの外は変えないで
@@ -184,17 +176,6 @@ R と susieR が必要です。R を入れたうえで、R の中で `install.pa
 
 ---
 
-## SHIROKANE で進める人へ
-```sh
-qlogin -l s_vmem=8G      # 計算ノードへ（ログインノードで計算しない。デフォルトの 2.1GB では足りない）
-git clone https://github.com/kamatani-lab/dstep-gwas-2026.git ~/dstep-gwas-2026
-cd ~/dstep-gwas-2026
-```
-- ソフトウェアは `/share/dstep/tools_for_gwas` のものをリンクします（スライドの「課題0（直接入力）SHIROKANE」）。PLINK は 1.9（20231211）と 2（2023年12月版）ですが、課題1〜7の結果は上の版と同じです
-- MAGMA 本体と `NCBI37.3.gene.loc` は、zip（`magma_v1.10.zip`、`NCBI37.3.zip`）から展開します。遺伝子セットは `msigdb.v7.4.entrez.gmt` です
-- チャットAIを使う人は、`PROMPT.md` の枠を会話の最初に貼ります。スクリプトはターミナルに貼り付けて `scripts/` に保存し、読んでから自分で実行します
-- 可視化だけ自分のPCや Colab で行うときは、SHIROKANE で `gzip -k association_test/sample_data.B1.glm.firth.ssf.tsv` してから、PC の `scp` で持ってきます
-
 ## データ
 | ファイル | 内容 | 出典 |
 |---|---|---|
@@ -207,11 +188,13 @@ cd ~/dstep-gwas-2026
 ## ソフトウェア（版は固定）
 PLINK 1.9（20250819）、PLINK 2（20261208）、MAGMA v1.10、GWASLab 3.4.32（Python 3.9、numpy 2 未満）、（発展）susieR
 
+公式 GitHub Releases の stable 版（PLINK 1.9.2、PLINK 2.0.0-b.1.6）でも、課題3〜6の数と MAGMA の遺伝子レベルの結果が同じになることを確かめています。期待される値は、上の日付の版で出したものです。
+
 ## ディレクトリ構成
 ```
 dstep-gwas-2026/        # GitHub から clone = 自分の解析ディレクトリ
 ├── CLAUDE.md           # 自分のPCで動かすエージェント用の前提（自動で読まれる）
-├── PROMPT.md           # SHIROKANE で実行するチャットAI用の前提（会話の最初に貼る）
+├── PROMPT.md           # 演習でチャットAIに貼った前提
 ├── data/               # 演習データ（dstep_gwas.zip と high-ld-hg19.txt。課題0で zip を展開）
 ├── scripts/            # 自分のスクリプト：00_setup.sh, 01_qc_stats.sh, ...
 ├── qc/                 # 出力：課題1〜4
