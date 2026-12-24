@@ -13,7 +13,11 @@ QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン�
 - ゲノム座標は hg19 (GRCh37)
 
 ## ソフトウェア（版は固定）
-- bin/plink（PLINK 1.9, 20250819）, bin/plink2（PLINK 2, 20261208）。OS に合うものを公式サイト（s3.amazonaws.com/plink1-assets, plink2-assets）から取得する
+- bin/plink（PLINK 1.9, 20250819）, bin/plink2（PLINK 2, 20261208）。OS に合うものを次の URL から取得する
+  - PLINK の取得先（URL は変えずに使う。`uname -sm` で選ぶ。`plink_mac_arm64_…` や `plink2_linux_arm64_…` は存在しない）
+    - Darwin arm64（Apple シリコンの Mac）: https://s3.amazonaws.com/plink1-assets/plink_mac_20250819.zip , https://s3.amazonaws.com/plink2-assets/plink2_mac_arm64_20261208.zip
+    - Darwin x86_64（Intel の Mac）: https://s3.amazonaws.com/plink1-assets/plink_mac_20250819.zip , https://s3.amazonaws.com/plink2-assets/plink2_mac_20261208.zip
+    - Linux x86_64（Linux、Windows は WSL2）: https://s3.amazonaws.com/plink1-assets/plink_linux_x86_64_20250819.zip , https://s3.amazonaws.com/plink2-assets/plink2_linux_x86_64_20261208.zip
 - bin/magma（MAGMA v1.10）, 遺伝子位置 ref/NCBI37.3.gene.loc, 遺伝子セット ref/msigdb.v7.4.entrez.gmt
 - Python: gwaslab-env（conda、Python 3.9、GWASLab 3.4.32、numpy 2 未満）
 - ソフトウェアは上の版だけを、このディレクトリの中（bin/, ref/, gwaslab-env/）に入れる。ほかのソフトウェアが必要ならユーザーに聞く。

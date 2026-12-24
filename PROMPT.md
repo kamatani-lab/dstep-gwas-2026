@@ -1,6 +1,6 @@
 # チャットAIに最初に貼るプロンプト
 
-会話の最初に、下の枠の中をそのままチャットAI（Claude.ai、ChatGPT など）に貼ってください。
+会話の最初に、下の枠の中をそのままチャットAI（Gemini、Claude.ai、ChatGPT など）に貼ってください。
 「自分で追加したルール」に1つ以上書き足してから使うこと。Claude Code を使う場合は、`CLAUDE.md`（教員の実演用。実行まで任せる形）が自動で読まれます。
 
 ---
@@ -15,6 +15,10 @@ GWAS演習（東京大学 創薬データサイエンス概論）の解析を手
 - 高LD領域: data/high-ld-hg19.txt
 - 演習データは data/dstep_gwas.zip としてリポジトリに入っている（data/ で `unzip -j dstep_gwas.zip` して使う）
 - ソフトウェア（版は固定）: plink（PLINK 1.9, 20250819）, plink2（PLINK 2, 20261208）, magma（MAGMA v1.10）。いずれも作業ディレクトリの bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う（SHIROKANE では /share/dstep/tools_for_gwas にある PLINK 1.9 20231211、PLINK 2 2023年12月版を bin/ にリンクする）
+  - PLINK の取得先（URL は変えずに使う。`uname -sm` で選ぶ。`plink_mac_arm64_…` や `plink2_linux_arm64_…` は存在しない）
+    - Darwin arm64（Apple シリコンの Mac）: https://s3.amazonaws.com/plink1-assets/plink_mac_20250819.zip , https://s3.amazonaws.com/plink2-assets/plink2_mac_arm64_20261208.zip
+    - Darwin x86_64（Intel の Mac）: https://s3.amazonaws.com/plink1-assets/plink_mac_20250819.zip , https://s3.amazonaws.com/plink2-assets/plink2_mac_20261208.zip
+    - Linux x86_64（Linux、Windows は WSL2）: https://s3.amazonaws.com/plink1-assets/plink_linux_x86_64_20250819.zip , https://s3.amazonaws.com/plink2-assets/plink2_linux_x86_64_20261208.zip
   - 遺伝子位置: ref/NCBI37.3.gene.loc / 遺伝子セット: ref/msigdb.v7.4.entrez.gmt
   - Python: GWASLab 3.4.32（Python 3.9、numpy 2 未満。作業ディレクトリの gwaslab-env、または Colab）
 - 出力先とファイル名（スライドの直接入力と同じにする。出力用のフォルダは最初からあるので作らなくてよい）:

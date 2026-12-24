@@ -5,7 +5,7 @@
 
 ## 演習の進め方
 各課題は、次のどちらの方法で進めてもかまいません。どちらの場合も、**結果を自分の手で確かめる**ことが課題です。
-- **AIと進める**：チャットAI（Claude.ai、ChatGPT など）と対話して解析スクリプトを書かせ、**読んでから自分で実行**します。会話の最初に [`PROMPT.md`](PROMPT.md) の内容を貼ってください。手元のPCで Claude Code を使える人は使ってもかまいません（任意。実行も任せられますが、承認する前にコマンドを読むこと。SHIROKANE上ではAIエージェントを動かさないこと）。
+- **AIと進める**：チャットAI（Gemini、Claude.ai、ChatGPT など）と対話して解析スクリプトを書かせ、**読んでから自分で実行**します。会話の最初に [`PROMPT.md`](PROMPT.md) の内容を貼ってください。手元のPCで Claude Code を使える人は使ってもかまいません（任意。実行も任せられますが、承認する前にコマンドを読むこと。SHIROKANE上ではAIエージェントを動かさないこと）。
 - **手で打って進める**（SHIROKANE で進める人）：スライドの各課題の次にある「直接入力」のコマンドを1つずつ打ちます。どちらの進め方でも同じ結果になります。
 
 教員は同じ課題を、Claude Code に実行まで任せて実演します（`CLAUDE.md` はその実演用です）。
@@ -28,6 +28,14 @@ cd ~/dstep-gwas-2026
 | `ref/` | NCBI37.3.gene.loc, msigdb.v7.4.entrez.gmt | 同上 | 各自で取得（下記） |
 | `data/` | 演習データ | clone した `data/dstep_gwas.zip` を展開（`/share/dstep/data_for_gwas` にも同じものがある） | 同じ |
 | `gwaslab-env/` | GWASLab 3.4.32（Python 3.9） | conda で作る（または Colab を使う） | 同じ |
+
+PC の PLINK は次の URL から取得します（`uname -sm` の結果で選ぶ。AI には URL を変えずに使うよう頼む）。
+
+| `uname -sm` | PLINK 1.9 | PLINK 2 |
+|---|---|---|
+| Darwin arm64（Apple シリコンの Mac） | https://s3.amazonaws.com/plink1-assets/plink_mac_20250819.zip | https://s3.amazonaws.com/plink2-assets/plink2_mac_arm64_20261208.zip |
+| Darwin x86_64（Intel の Mac） | https://s3.amazonaws.com/plink1-assets/plink_mac_20250819.zip | https://s3.amazonaws.com/plink2-assets/plink2_mac_20261208.zip |
+| Linux x86_64（Linux、Windows は WSL2） | https://s3.amazonaws.com/plink1-assets/plink_linux_x86_64_20250819.zip | https://s3.amazonaws.com/plink2-assets/plink2_linux_x86_64_20261208.zip |
 
 `bin/` のコマンドを使うには、ログインのたびに作業ディレクトリで `export PATH=$PWD/bin:$PATH` を打ちます。
 
