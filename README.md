@@ -25,7 +25,7 @@ cd ~/dstep-gwas-2026
 | 置き場所 | 中身 | SHIROKANE | 自分のPC |
 |---|---|---|---|
 | `bin/` | plink, plink2, magma | `/share/dstep/tools_for_gwas` からリンク（magma は zip から展開） | 公式サイトから取得 |
-| `ref/` | NCBI37.3.gene.loc, msigdb.v7.4.entrez.gmt | 同上 | 各自で取得（下記） |
+| `ref/` | NCBI37.3.gene.loc、遺伝子セット（SHIROKANE は msigdb.v7.4.entrez.gmt、自分のPCは最新の msigdb.v2026.2.Hs.entrez.gmt） | 同上（v7.4） | 各自で取得（下記） |
 | `data/` | 演習データ | clone した `data/dstep_gwas.zip` を展開（`/share/dstep/data_for_gwas` にも同じものがある） | 同じ |
 | `gwaslab-env/` | GWASLab 3.4.32（Python 3.9） | conda で作る（または Colab を使う） | 同じ |
 
@@ -33,7 +33,7 @@ cd ~/dstep-gwas-2026
 
 PC の場合、MAGMA は配布条件があるため各自で取得してください。
 1. MAGMA v1.10 本体と `NCBI37.3.zip` を https://cncr.nl/research/magma/ から取得し、`bin/magma` と `ref/NCBI37.3.gene.loc` に置く
-2. MSigDB v7.4 の Entrez 版 gmt を https://www.gsea-msigdb.org/ から取得し（無料の利用登録が必要）、`ref/` に置く
+2. MSigDB の最新のヒト（Hs）・Entrez 版 gmt（`msigdb.v2026.2.Hs.entrez.gmt`）を https://www.gsea-msigdb.org/ から取得し（無料の利用登録が必要）、`ref/` に置く
 （macOS で「開発元を確認できない」と出たら `xattr -d com.apple.quarantine bin/magma`）
 
 ## データ
