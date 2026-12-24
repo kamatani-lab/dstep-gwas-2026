@@ -176,7 +176,7 @@ R と susieR が必要です。R 本体は自分で入れます。susieR は、�
 |---|---|---|
 | `data/1KG.EAS.auto...missing.{bed,bim,fam}` | 1000 Genomes Phase 3 東アジア人 504人、常染色体 1,235,116 SNP（hg19） | 1000 Genomes Project（公開データ） |
 | `data/1kgeas_binary.txt` | 二値形質 B1（1=対照 252人, 2=症例 250人, -9=欠損 2人） | **シミュレーション**（実在の疾患ではありません） |
-| `data/high-ld-hg19.txt` | PCAで除外する高LD領域（24領域） | ★出典を記載 |
+| `data/high-ld-hg19.txt` | PCAで除外する高LD領域（24領域） | University of Michigan の Genome Analysis Wiki「Regions of high linkage disequilibrium (LD)」の表をテキストファイルにしたもの（<https://genome.sph.umich.edu/w/index.php?title=Regions_of_high_linkage_disequilibrium_(LD)&mobileaction=toggle_view_desktop>） |
 
 `data/dstep_gwas.zip` を `data/` で `unzip -j dstep_gwas.zip` すると、bed/bim/fam と表現型が出てきます（展開後 310MB 程度）。
 
