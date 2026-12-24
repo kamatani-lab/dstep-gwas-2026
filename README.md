@@ -33,7 +33,7 @@ cd ~/dstep-gwas-2026
 
 PC の場合、MAGMA は配布条件があるため各自で取得してください。
 1. MAGMA v1.10 本体と `NCBI37.3.zip` を https://cncr.nl/research/magma/ から取得し、`bin/magma` と `ref/NCBI37.3.gene.loc` に置く
-2. MSigDB の最新のヒト（Hs）・Entrez 版 gmt（`msigdb.v2026.2.Hs.entrez.gmt`）を https://www.gsea-msigdb.org/ から取得し（無料の利用登録が必要）、`ref/` に置く
+2. MSigDB の最新のヒト（Hs）・Entrez 版 gmt（`msigdb.v2026.2.Hs.entrez.gmt`）を https://www.gsea-msigdb.org/gsea/msigdb から取得し（無料の利用登録が必要）、`ref/` に置く
 （macOS で「開発元を確認できない」と出たら `xattr -d com.apple.quarantine bin/magma`）
 
 ## データ
