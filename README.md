@@ -29,14 +29,6 @@ cd ~/dstep-gwas-2026
 | `data/` | 演習データ | clone した `data/dstep_gwas.zip` を展開（`/share/dstep/data_for_gwas` にも同じものがある） | 同じ |
 | `gwaslab-env/` | GWASLab 3.4.32（Python 3.9） | conda で作る（または Colab を使う） | 同じ |
 
-PC の PLINK は次の URL から取得します（`uname -sm` の結果で選ぶ。AI には URL を変えずに使うよう頼む）。
-
-| `uname -sm` | PLINK 1.9 | PLINK 2 |
-|---|---|---|
-| Darwin arm64（Apple シリコンの Mac） | https://s3.amazonaws.com/plink1-assets/plink_mac_20250819.zip | https://s3.amazonaws.com/plink2-assets/plink2_mac_arm64_20261208.zip |
-| Darwin x86_64（Intel の Mac） | https://s3.amazonaws.com/plink1-assets/plink_mac_20250819.zip | https://s3.amazonaws.com/plink2-assets/plink2_mac_20261208.zip |
-| Linux x86_64（Linux、Windows は WSL2） | https://s3.amazonaws.com/plink1-assets/plink_linux_x86_64_20250819.zip | https://s3.amazonaws.com/plink2-assets/plink2_linux_x86_64_20261208.zip |
-
 `bin/` のコマンドを使うには、ログインのたびに作業ディレクトリで `export PATH=$PWD/bin:$PATH` を打ちます。
 
 PC の場合、MAGMA は配布条件があるため各自で取得してください。
