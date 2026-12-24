@@ -178,6 +178,21 @@ R と susieR が必要です。R 本体は自分で入れます。susieR は、�
 | `data/1kgeas_binary.txt` | 二値形質 B1（1=対照 252人, 2=症例 250人, -9=欠損 2人） | **シミュレーション**（実在の疾患ではありません） |
 | `data/high-ld-hg19.txt` | PCAで除外する高LD領域（24領域） | University of Michigan の Genome Analysis Wiki「Regions of high linkage disequilibrium (LD)」の表をテキストファイルにしたもの（<https://genome.sph.umich.edu/w/index.php?title=Regions_of_high_linkage_disequilibrium_(LD)&mobileaction=toggle_view_desktop>） |
 
+ゲノムデータは、国際共同研究 1000 Genomes Project が公開している東アジア集団（EAS）504人の遺伝型を、PLINK 形式（`.bed` 遺伝型、`.bim` SNP の一覧、`.fam` サンプルの一覧）にしたものです。
+- 常染色体（1〜22番）の 1,235,116 SNP。すべて1塩基どうしの2アレルの SNP で、座標は hg19（GRCh37）。SNP の ID は `染色体:位置:REF:ALT` の形です（例 `1:14930:A:G`）
+- 504人は次の5集団です（実演で 1000 Genomes の panel ファイルと照合した人数）
+
+  | 略号 | 集団 | 人数 |
+  |---|---|---|
+  | CDX | 中国・西双版納のダイ族（Chinese Dai in Xishuangbanna, China） | 93 |
+  | CHB | 北京の漢族（Han Chinese in Beijing, China） | 103 |
+  | CHS | 中国南部の漢族（Southern Han Chinese） | 105 |
+  | JPT | 東京の日本人（Japanese in Tokyo, Japan） | 104 |
+  | KHV | ホーチミン市のキン族（Kinh in Ho Chi Minh City, Vietnam） | 99 |
+- `.fam` の性別と表現型は、全員が不明（性別 0、表現型 -9）です。表現型は別ファイル `1kgeas_binary.txt` の B1 を使います
+- B1 は実在の病気ではなく、このデータに対して作ったシミュレーション形質です
+- 1000 Genomes Project を引用するとき：The 1000 Genomes Project Consortium. A global reference for human genetic variation. *Nature* 526, 68–74 (2015). https://doi.org/10.1038/nature15393
+
 `data/dstep_gwas.zip` を `data/` で `unzip -j dstep_gwas.zip` すると、bed/bim/fam と表現型が出てきます（展開後 310MB 程度）。
 
 ## ソフトウェア（版は固定）
