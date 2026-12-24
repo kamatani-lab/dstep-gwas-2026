@@ -13,15 +13,15 @@ QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン�
 - ゲノム座標は hg19 (GRCh37)
 
 ## ソフトウェア（版は固定）
-- bin/plink（PLINK 1.9, 20250819）, bin/plink2（PLINK 2, 20261208）。OS に合うものを公式サイト（s3.amazonaws.com/plink1-assets, plink2-assets）から取得する
+- bin/plink（PLINK 1.9.2）, bin/plink2（PLINK 2.0.0-b.1.6）。公式 GitHub（chrchang/plink-ng）の Releases にある stable 版の、OS に合うものを取得する
 - bin/magma（MAGMA v1.10）, 遺伝子位置 ref/NCBI37.3.gene.loc, 遺伝子セット ref/msigdb.v2026.2.Hs.entrez.gmt
 - Python: gwaslab-env（uv で作る。Python 3.9、GWASLab 3.4.32、numpy 2 未満）
 - ソフトウェアは上の版だけを、このディレクトリの中（bin/, ref/, gwaslab-env/）に入れる。ほかのソフトウェアが必要ならユーザーに聞く。
 - 実行ファイルは bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う。
-- 演習データ（data/dstep_gwas.zip と data/high-ld-hg19.txt）はリポジトリに入っている。zip を data/ に展開して使う（チェックサムは data/SHA256SUMS）。MAGMA と MSigDB は配布条件と登録があるので、ユーザーが自分で取得して置く。
+- 演習データ（data/dstep_gwas.zip と data/high-ld-hg19.txt）はリポジトリに入っている。data/ で `unzip -j dstep_gwas.zip` して使う（zip の中に dstep_gwas/ フォルダがあるので、-j がないと data/dstep_gwas/ の下にできる。チェックサムは data/SHA256SUMS）。MAGMA と MSigDB は配布条件と登録があるので、ユーザーが自分で取得して置く。
 
 ## 準備のヒント（つまずいた点。完成した手順ではない）
-- PLINK は公式サイトのほか、公式 GitHub（chrchang/plink-ng）の Releases にも stable 版がある。URL は推測せず、実在を確かめてから使う。
+- PLINK の公式サイト（S3）にある日付付きの版は stable 版とは別のもの（PLINK 2 の 20261208 は開発版 b.2-dev）。URL は推測せず、実在を確かめてから使う。
 - MAGMA の配布の Mac 版バイナリは Apple シリコンでは動かない。公式 GitHub（cadeleeuw/MAGMA）のソースからビルドする。同梱の古い Eigen は arm64 でベクトル化のコードが通らない。NCBI37.3.gene.loc も同じリポジトリにある。
 - GWASLab 3.4.32 が依存する pysam 0.19.1 はソースからビルドされることがあり、新しい setuptools では失敗する。
 - susieR などの R パッケージは、作業ディレクトリの中（例 bin/Rlib）に入れ、その場所を指定して使う。
