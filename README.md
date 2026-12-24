@@ -8,7 +8,7 @@
 - **AIと進める**：チャットAI（Gemini、Claude.ai、ChatGPT など）と対話して解析スクリプトを書かせ、**読んでから SHIROKANE 上で自分で実行**します（スクリプトは `vim` などで `scripts/` に貼り付けるか、PC から `scp` で送る）。会話の最初に [`PROMPT.md`](PROMPT.md) の内容を貼ってください。手元のPCで Claude Code を使える人は使ってもかまいません（任意。実行も任せられますが、承認する前にコマンドを読むこと。SHIROKANE上ではAIエージェントを動かさないこと）。
 - **手で打って進める**（SHIROKANE で進める人）：スライドの各課題の次にある「直接入力」のコマンドを1つずつ打ちます。どちらの進め方でも同じ結果になります。
 
-教員は同じ課題を、Claude Code に実行まで任せて実演します（`CLAUDE.md` はその実演用です）。
+教員は同じ課題を、自分のPCで Claude Code に実行まで任せて実演します。`PROMPT.md` は SHIROKANE で実行するチャットAI用、`CLAUDE.md` は自分のPCで動かすエージェント用（教員の実演にも使う）です。
 
 ## 事前準備
 作業ディレクトリ `~/dstep-gwas-2026` を作り、その中にソフトウェアとデータを入れます。
@@ -69,7 +69,7 @@ dstep-gwas-2026/        # GitHub から clone = 自分の解析ディレクト�
 ├── NOTES.md            # 自分の判断と検証の記録（提出物）
 └── bin/  ref/  gwaslab-env/     # 自分で作る（課題0：PLINK・MAGMA、GWASLab の準備）
 ```
-ほかに README.md（このファイル）、CLAUDE.md（教員の実演用。Claude Code に実行まで任せる）がある。
+ほかに README.md（このファイル）、CLAUDE.md（自分のPCで動かすエージェント用。教員の実演にも使う）がある。
 
 ## 提出物
 `scripts/`、`PROMPT.md`（自分で追加したルールを含む）、`results/counts.tsv`、`NOTES.md`。★提出方法は講義の案内に従ってください。
