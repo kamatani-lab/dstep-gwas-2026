@@ -15,7 +15,7 @@ QC → PCA → 関連解析 → 可視化 → MAGMA →（発展）ファイン�
 ## ソフトウェア（版は固定）
 - bin/plink（PLINK 1.9, 20250819）, bin/plink2（PLINK 2, 20261208）。OS に合うものを公式サイト（s3.amazonaws.com/plink1-assets, plink2-assets）から取得する
 - bin/magma（MAGMA v1.10）, 遺伝子位置 ref/NCBI37.3.gene.loc, 遺伝子セット ref/msigdb.v7.4.entrez.gmt
-- Python: gwaslab-env（conda、Python 3.9、GWASLab 3.4.32、numpy 2 未満）
+- Python: gwaslab-env（uv で作る。Python 3.9、GWASLab 3.4.32、numpy 2 未満）
 - ソフトウェアは上の版だけを、このディレクトリの中（bin/, ref/, gwaslab-env/）に入れる。ほかのソフトウェアが必要ならユーザーに聞く。
 - 実行ファイルは bin/ に置き、`export PATH=$PWD/bin:$PATH` で使う。
 - 演習データ（data/dstep_gwas.zip と data/high-ld-hg19.txt）はリポジトリに入っている。zip を data/ に展開して使う（チェックサムは data/SHA256SUMS）。MAGMA と MSigDB は配布条件と登録があるので、ユーザーが自分で取得して置く。
